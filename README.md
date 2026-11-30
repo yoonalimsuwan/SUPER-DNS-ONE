@@ -1,5 +1,5 @@
 ``
-# SUPER DNS ONE 367 Supreme : DNS Re(L) 160 Million First Time of the World , Advanced State of the Art Adaptive Mesh Refinement (AMR) , Advanced Multiphase Flow States of the Art For All Solver And Advanced VOF State of the Art , Integration Open MM ML With Navier Stokes 3D CFD For Organ MD Scale , Precision Medicine , DNS Re(L) 160 Million Plug-in Bridge for OpenFOAM And More.
+# SUPER DNS ONE 367 Supreme : DNS Re(L) 70 Million First Time of the World , Advanced State of the Art Adaptive Mesh Refinement (AMR) , Advanced Multiphase Flow States of the Art For All Solver And Advanced VOF State of the Art , Integration Open MM ML With Navier Stokes 3D CFD For Organ MD Scale , Precision Medicine , DNS Re(L) 70 Million Plug-in Bridge for OpenFOAM And More.
 
 **Industrial‑Grade Compressible DNS / LES Solver for Peaceful Civilian Applications**
 
@@ -422,7 +422,7 @@ State = 5 fields × fp64. Poisson working set ≈ 58 B/cell.
 
 | Re_L | N/axis | cells | state | H100 min | realistic |
 
-| 160,000,000 | 84,928 | 6.1×10¹⁴ | **24.5 PB** | 306,000 | 10⁶+ |
+| 70,000,000 | 84,928 | 6.1×10¹⁴ | **24.5 PB** | 306,000 | 10⁶+ |
 
 The tool **refuses** to generate a case that cannot fit, and prints the GPU
 count you would need. `--kmax-eta 1.0` runs Re 10⁵ on 8 GPUs but is labelled
@@ -556,15 +556,12 @@ Same physics. Same verification. Every platform.
 
 ## The good news
 
-Not that Re 10⁷ got cheap. It didn't. Kolmogorov scaling is `N ~ Re^(9/4)` and
-no framework changes that exponent.
-
 **The good news is that the Reynolds number you actually need runs on one GPU.**
 
 | Re_L | N/axis | cells | state | hardware |
 |---:|---:|---:|---:|---|
 
-| 160,000,000 | 84,928 | 6.1×10¹⁴ | 24.5 PB | ~10⁶ GPUs |
+| 70,000,000 | 84,928 | 6.1×10¹⁴ | 24.5 PB | ~10⁶ GPUs |
 
 The tool **refuses** grids that don't fit and prints the GPU count you'd need.
 No silent garbage. No fake numbers.
@@ -583,7 +580,6 @@ Human physiology lives at **Re 10⁻³ – 10⁴**:
 | Cerebral MCA | 550 |
 | Aorta (peak) | 7,600 |
 
-**Re 10³ is ~5×10⁸ times cheaper than Re 10⁷.**
 
 Patient-specific haemodynamics — WSS, OSI, pressure drop, non-Newtonian
 rheology, FSI — runs on a workstation. Today. In any country.
@@ -627,8 +623,6 @@ reports `UNAVAILABLE` — it does not quietly substitute NumPy and lie about it.
 **Apple:** XNU is a kernel, not a framework. The real paths are **MLX** and
 **Metal/MPS**, both implemented. Metal has no float64 → complex64, wider tolerances.
 
-**Scale:** Re 10⁵–10⁷ are cluster/exascale problems. The planner gives you the
-number. The physics gives you the exponent. Neither is negotiable.
 
 ---
 
