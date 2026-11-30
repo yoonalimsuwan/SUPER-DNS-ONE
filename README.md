@@ -322,7 +322,7 @@ carries theorems.
 
 | Item | Verified | Target |
 |---|---|---|
-| DNS $Re_L$ | $10^3$ (self-test) | $10^7$ → $N{=}98{,}304^3$, 45.6 PB, ~800k GPUs |
+| DNS $Re_L$ | $10^3$ (self-test) | $ 7 x 10^7$ → $N{=}98{,}304^3$, 45.6 PB, ~800k GPUs |
 | Species models | air5 / air7 / air11 / **air16** | air18 currently holds **18** species |
 | FD order | 2–22 moment-verified | 240 weights exact, **but slower** (below) |
 | Mach | ideal-gas shock tube | 20+ needs dual-energy + positivity limiter |
