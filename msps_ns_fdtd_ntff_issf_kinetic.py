@@ -103,6 +103,8 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+if not hasattr(np, 'trapz'):  # NumPy>=2.0 removed np.trapz
+    np.trapz = np.trapezoid
 try:
     from scipy.special import spherical_jn, spherical_yn
     HAS_SCIPY = True
@@ -266,7 +268,7 @@ class NSConfig:
     def dx(self): return self.Lx/self.nx
     def validate(self):
         if min(self.nx,self.ny,self.nz)<4: raise Refusal("grid too small")
-        if not (0<this.cfl<=1): raise Refusal("cfl out of range")
+        if not (0<self.cfl<=1): raise Refusal("cfl out of range")
         return self
 
 class CompressibleNS3D:

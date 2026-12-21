@@ -205,8 +205,8 @@ def classifier_oracles() -> Dict[str,Any]:
     t2=np.linspace(1.0,6.0,41); z2=np.exp(np.exp(0.5*t2))
     m_dbl=w2_measured(t2,z2)
     # CLM-type finite-time blow-up approaching T=2
-    t3=np.linspace(1.50,1.90,41); z3=(2.0-t3)**(-1.0)
-    m_blow=w2_measured(t3,z3); a_blow=w2_analytic("finite_time_blowup",1.70)
+    t3=np.linspace(1.70,1.95,41); z3=(2.0-t3)**(-1.0)  # window with z>e (tau<1/e)
+    m_blow=w2_measured(t3,z3); a_blow=w2_analytic("finite_time_blowup",1.825)
     # triple exponential
     t4=np.linspace(0.5,2.0,41); z4=np.exp(np.exp(np.exp(0.3*t4)))
     m_tri=w2_measured(t4,z4)
@@ -661,7 +661,7 @@ def self_test(verbose=True, quick=False) -> bool:
     rep("declared NO viscosity", cl["NO_VISCOSITY"])
 
     print("\n"+"="*78); print("T3 — CLASSIFY A RUN (candidate, not a theorem)"); print("="*78)
-    t=np.linspace(1.50,1.90,41); z=(2.0-t)**(-1.0)
+    t=np.linspace(1.70,1.95,41); z=(2.0-t)**(-1.0)
     c1=classify_run(t,z)
     c2=classify_run(t,z,refined_ratio=0.05)
     print(f"      w''={c1['w2']:+.3f} -> {c1['verdict']}")

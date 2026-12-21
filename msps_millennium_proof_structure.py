@@ -144,6 +144,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Callable
 from collections import deque
 
 import numpy as np
+if not hasattr(np, 'trapz'):  # NumPy>=2.0 removed np.trapz
+    np.trapz = np.trapezoid
 try:
     import torch, torch.nn as nn, torch.nn.functional as F
     HAS_TORCH = True
@@ -1189,7 +1191,7 @@ def self_test(verbose=True) -> bool:
     rep("N(1000) ~ 648.6", rh["N_is_648p6"])
     rep("634 zeros vs 648.6 -> REFUSED", rh["deficit_634_REFUSED"])
     rep("refutation is finite, proof is not",
-        rh["refutation_is_finite"] and not rh["proof_is_not_finite"])
+        rh["refutation_is_finite"] and rh["proof_is_not_finite"])
     rep("GUE is evidence about SPACINGS only", rh["GUE_is_about_spacings_only"])
 
     print("\n"+"="*78); print("T9 — BSD: finite formula checks, not the conjecture"); print("="*78)
